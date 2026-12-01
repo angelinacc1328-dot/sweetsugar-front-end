@@ -1,7 +1,11 @@
 
 /* CONTENEDOR PRINCIPAL */
 .clientes-contenedor,
-.empleados-contenedor{
+.empleados-contenedor,
+.productos-contenedor,
+.materias_primas-contenedor,
+.lotes_produccion-contenedor,
+.provedores-contenedor {
     width: 90%;
     max-width: 1100px;
     margin: 40px auto;
@@ -13,7 +17,11 @@
 
 /* TITULO */
 .clientes-titulo,
-.empleados-titulo{
+.empleados-titulo,
+.producto-titulo,
+.materias_primas-titulo,
+.lotes_produccion-titulo,
+.provedores-titulo {
     text-align: center;
     margin-bottom: 25px;
     color: white;
@@ -21,7 +29,11 @@
 
 /* ENCABEZADO DE LA TABLA */
 .clientes-encabezado,
-.empleados-encabezado {
+.empleados-encabezado,
+.productos-encabezado,
+.materias_primas-encabezado,
+.lotes_produccion-encabezado,
+.provedores-encabezado {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -35,7 +47,11 @@
 }
 
 .tabla-clientes,
-.tabla-empleados {
+.tabla-empleados,
+.tabla-productos,
+.tabla-materias_primas,
+.tabla-lotes_produccion,
+.tabla-provedores {
     width: 100%;
     border-collapse: collapse;
     text-align: center;
@@ -43,19 +59,31 @@
 }
 
 .tabla-clientes th,
-.tabla-empleados th {
+.tabla-empleados th,
+.tabla-productos th,
+.tabla-materias_primas th,
+.tabla-lotes_produccion th,
+.tabla-provedores th {
     background-color: #31577e;
     padding: 14px;
 }
 
 .tabla-clientes td,
-.tabla-empleados td {
+.tabla-empleados td,
+.tabla-productos td,
+.tabla-materias_primas td,
+.tabla-lotes_produccion td,
+.tabla-provedores td {
     padding: 12px;
     border-bottom: 1px solid #45617f;
 }
 
 .tabla-clientes tbody tr:hover,
- .tabla-empleados tbody tr:hover{
+ .tabla-empleados tbody tr:hover,
+ .tabla-productos tbody tr:hover,
+ .tabla-materias_primas tbody tr:hover,
+ .tabla-lotes_produccion tbody tr:hover,
+ .tabla-provedores tbody tr:hover {
     background-color: #203b5c;
 }
 
@@ -109,21 +137,33 @@
 /* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
 @media (max-width: 700px) {
     .clientes-contenedor,
-    .empleados-contenedor {
+    .empleados-contenedor,
+    .productos-contenedor,
+    .materias_primas-contenedor,
+    .lotes_produccion-contenedor,
+    .provedores-contenedor {
         width: 95%;
         padding: 12px;
         box-sizing: border-box;
     }
 
     .clientes-encabezado,
-    .empleados-encabezado {
+    .empleados-encabezado,
+    .productos-encabezado,
+    .materias_primas-encabezado,
+    .lotes_produccion-encabezado,
+    .provedores-encabezado {
         flex-direction: column;
         gap: 10px;
         align-items: stretch;
     }
 
     .tabla-clientes,
-    .tabla-empleados {
+    .tabla-empleados,
+    .tabla-productos,
+    .tabla-materias_primas,
+    .tabla-lotes_produccion,
+    .tabla-provedores {
         font-size: 13px;
     }
 }
@@ -166,7 +206,11 @@
 
 /* CAMPOS */
 .formulario-clientes,
-.formulario-empleados {
+.formulario-empleados,
+.formulario-productos,
+.formulario-materias_primas,
+.formulario-lotes_produccion,
+.formulario-provedores {
     display: flex;
     flex-direction: column;
     gap: 20px;

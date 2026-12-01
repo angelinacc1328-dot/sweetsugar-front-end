@@ -16,15 +16,15 @@ function MenuNavegacion(){
         Productos
         </NavLink>
 
-        <NavLink to ="/materias-primas">
+        <NavLink to ="/materias_primas">
        Materias Primas
         </NavLink>
 
-        <NavLink to ="/lotes">
+        <NavLink to ="/lotes_produccion">
         Lotes de produccion
         </NavLink>
 
-        <NavLink to ="/proveedores">
+        <NavLink to ="/provedores">
         Proveedores
 
         </NavLink>

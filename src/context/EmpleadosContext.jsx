@@ -80,7 +80,7 @@ const actualizarEmpleadoContext = async (id, empleado) => {
     try {
         setError("");
 
-        const empleadoActualizado = await actualizarEmpleado(id, empleado);
+        const productoActualizado = await actualizarEmpleado(id, empleado);
 
         setEmpleados((empleadosActuales) =>
             empleadosActuales.map((actual) =>
