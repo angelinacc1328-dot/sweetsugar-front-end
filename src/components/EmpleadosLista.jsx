@@ -27,11 +27,9 @@ const handleEliminar = async (id) =>{
 
 //GET
 
-useEffect (() =>{//se ejecuta cuando se monta un componente y cargar empleados consulta back
-    
+ useEffect(() => {
     cargarEmpleados();
-
-},[]);//use effect  ejecuta la consulta al montarce el componente
+}, [cargarEmpleados]);
 
 
 return (

@@ -1,4 +1,4 @@
-import { createContext,useContext,useState } from "react";
+import { createContext,useContext,useState,useCallback } from "react";
 import { obtenerLotes_produccion,eliminarLote_produccion,crearLote_produccion,actualizarLote_produccion} from "../services/lotes_produccionService";
 
 
@@ -11,7 +11,7 @@ const[error, setError] =useState("");
 const[cargando ,setCargando]= useState(false);
 
 
-const cargarLotes_produccion = async () => {
+const cargarLotes_produccion = useCallback(async () => {
         try {
             setCargando(true);
             setError("");
@@ -26,7 +26,7 @@ const cargarLotes_produccion = async () => {
         } finally {
             setCargando(false);
         }
-    };
+    }, []);
 
     // Eliminar un empleado
     const eliminarLote_produccionContext = async (id) => {
@@ -111,6 +111,8 @@ return(
 );
 }
 //utlilza el contexto
+
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLotes_produccion(){
 return useContext(lotes_produccionContext);
 }

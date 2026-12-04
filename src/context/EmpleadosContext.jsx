@@ -1,4 +1,4 @@
-import { createContext,useContext,useState } from "react";
+import { createContext,useContext,useState,useCallback } from "react";
 import { obtenerEmpleados,eliminarEmpleado,crearEmpleado,actualizarEmpleado} from "../services/empleadosService";
 
 //import{
@@ -17,7 +17,7 @@ const[error, setError] =useState("");
 const[cargando ,setCargando]= useState(false);
 
 
-const cargarEmpleados = async () => {
+const cargarEmpleados = useCallback(async () => {
         try {
             setCargando(true);
             setError("");
@@ -32,7 +32,7 @@ const cargarEmpleados = async () => {
         } finally {
             setCargando(false);
         }
-    };
+    }, []);
 
     // Eliminar un empleado
     const eliminarEmpleadoContext = async (id) => {
@@ -80,7 +80,7 @@ const actualizarEmpleadoContext = async (id, empleado) => {
     try {
         setError("");
 
-        const productoActualizado = await actualizarEmpleado(id, empleado);
+        const empleadoActualizado = await actualizarEmpleado(id, empleado);
 
         setEmpleados((empleadosActuales) =>
             empleadosActuales.map((actual) =>
@@ -117,6 +117,8 @@ return(
 );
 }
 //utlilza el contexto
+
+// eslint-disable-next-line react-refresh/only-export-components
 export function useEmpleados(){
 return useContext(empleadosContext);
 }

@@ -65,7 +65,7 @@ function Lotes_produccionLista() {
 
         cargarDatosRelacionados();
 
-    }, []);
+    }, [cargarLotes_produccion]);
 
     // Buscar nombres mediante los IDs
     const obtenerNombreEmpleado = (id) => {

@@ -27,12 +27,9 @@ const handleEliminar = async (id) =>{
 
 //GET
 
-useEffect (() =>{//se ejecuta cuando se monta un componente y cargar productos consulta back
-    
+useEffect(() => {
     cargarProductos();
-
-},[]);//use effect  ejecuta la consulta al montarce el componente
-
+}, [cargarProductos]);
 
 return (
         <div className="productos-contenedor">

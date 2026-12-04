@@ -27,12 +27,9 @@ const handleEliminar = async (id) =>{
 
 //GET
 
-useEffect (() =>{//se ejecuta cuando se monta un componente y cargar empleados consulta back
-    
+useEffect(() => {
     cargarProvedores();
-
-},[]);//use effect  ejecuta la consulta al montarce el componente
-
+}, [cargarProvedores]);
 
 return (
         <div className="provedores-contenedor">
@@ -67,8 +64,8 @@ return (
 
                     <tbody>
                         {provedores.map((provedor) => (//recorre el arreglo y agrega una fila a la tabla por cada registro
-                            <tr key={provedor.id_empleado}>
-                                <td>{provedor.id_empleado}</td>
+                            <tr key={provedor.id_provedor}>
+                                <td>{provedor.id_provedor}</td>
                                 <td>{provedor.nombre}</td>
                                 <td>{provedor.contacto}</td>
                                 <td>{provedor.certificaciones}</td>

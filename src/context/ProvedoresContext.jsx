@@ -1,4 +1,4 @@
-import { createContext,useContext,useState } from "react";
+import { createContext,useContext,useState,useCallback } from "react";
 import { obtenerProvedores,eliminarProvedor,crearProvedor,actualizarProvedor} from "../services/provedoresService";
 
 
@@ -11,7 +11,7 @@ const[error, setError] =useState("");
 const[cargando ,setCargando]= useState(false);
 
 
-const cargarProvedores = async () => {
+const cargarProvedores = useCallback(async () => {
         try {
             setCargando(true);
             setError("");
@@ -26,7 +26,7 @@ const cargarProvedores = async () => {
         } finally {
             setCargando(false);
         }
-    };
+    }, []);
 
     // Eliminar un provedor
     const eliminarProvedorContext = async (id) => {
@@ -111,6 +111,8 @@ return(
 );
 }
 //utlilza el contexto
+
+// eslint-disable-next-line react-refresh/only-export-components
 export function useProvedores(){
 return useContext(provedoresContext);
 }

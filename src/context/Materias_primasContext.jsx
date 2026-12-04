@@ -1,4 +1,4 @@
-import { createContext,useContext,useState } from "react";
+import { createContext,useContext,useState,useCallback } from "react";
 import { obtenerMaterias_primas,eliminarMateria_prima,crearMateria_prima,actualizarMateria_prima} from "../services/materias_primasService";
 
 
@@ -11,7 +11,7 @@ const[error, setError] =useState("");
 const[cargando ,setCargando]= useState(false);
 
 
-const cargarMaterias_primas = async () => {
+const cargarMaterias_primas = useCallback(async () => {
         try {
             setCargando(true);
             setError("");
@@ -26,7 +26,7 @@ const cargarMaterias_primas = async () => {
         } finally {
             setCargando(false);
         }
-    };
+    }, []);
 
     // Eliminar una materia
     const eliminarMateria_primaContext = async (id) => {
@@ -112,6 +112,8 @@ return(
 );
 }
 //utlilza el contexto
+
+// eslint-disable-next-line react-refresh/only-export-components
 export function useMaterias_primas(){
 return useContext(materias_primasContext);
 }

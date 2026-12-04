@@ -1,4 +1,4 @@
-import { createContext,useContext,useState } from "react";
+import { createContext,useContext,useState,useCallback } from "react";
 import { obtenerProductos,eliminarProducto,crearProducto,actualizarProducto} from "../services/productosService";
 
 
@@ -11,7 +11,7 @@ const[error, setError] =useState("");
 const[cargando ,setCargando]= useState(false);
 
 
-const cargarProductos = async () => {
+const cargarProductos = useCallback(async () => {
         try {
             setCargando(true);
             setError("");
@@ -26,7 +26,7 @@ const cargarProductos = async () => {
         } finally {
             setCargando(false);
         }
-    };
+    }, []);
 
     // Eliminar un producto
     const eliminarProductoContext = async (id) => {
@@ -111,6 +111,8 @@ return(
 );
 }
 //utlilza el contexto
+
+// eslint-disable-next-line react-refresh/only-export-components
 export function useProductos(){
 return useContext(productosContext);
 }

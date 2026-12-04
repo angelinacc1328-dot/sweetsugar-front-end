@@ -53,8 +53,8 @@ function Materias_primasLista() {
 
     // GET
     useEffect(() => {
-        cargarMaterias_primas();
-    }, []);
+    cargarMaterias_primas();
+}, [cargarMaterias_primas]);
 
     return (
         <div className="materias_primas-contenedor">

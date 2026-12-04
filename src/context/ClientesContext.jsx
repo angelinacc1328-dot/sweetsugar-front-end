@@ -1,4 +1,4 @@
-import { createContext, useContext,useState } from "react";
+import { createContext, useContext,useState,useCallback } from "react";
 import { obtenerClientes,eliminarCliente,crearCliente,actualizarCliente } from "../services/clientesService";
 
 //create context crea el contexto donde se compartira la informacion
@@ -19,22 +19,22 @@ const[cargando ,setCargando]= useState(false);
 //ClientesContext: es el contexto que creamos para compartir información entre componentes.
 //ClientesProvider: es el componente que proporciona esa información a todos los componentes que se encuentran dentro de él.
 
-const cargarClientes = async () => {//consulta el backend y guarda en estado global
-        try {
-            setCargando(true);
-            setError("");
+const cargarClientes = useCallback(async () => {
+    try {
+        setCargando(true);
+        setError("");
 
-            const datos = await obtenerClientes();
-            setClientes(datos);
+        const datos = await obtenerClientes();
+        setClientes(datos);
 
-        } catch (error) {
-            console.error("Error al obtener clientes", error);
-            setError("No se pudieron cargar los clientes");
+    } catch (error) {
+        console.error("Error al obtener clientes", error);
+        setError("No se pudieron cargar los clientes");
 
-        } finally {
-            setCargando(false);
-        }
-    };
+    } finally {
+        setCargando(false);
+    }
+}, []);
 
     // Eliminar un cliente
     const eliminarClienteContext = async (id) => {//elimina y actualiza la lista compartida
@@ -120,6 +120,8 @@ return(
 );
 }
 //utlilza el contexto
+
+// eslint-disable-next-line react-refresh/only-export-components
 export function useClientes(){
 return useContext(clientesContext);
 }
